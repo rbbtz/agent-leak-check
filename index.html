@@ -3,32 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent leak check</title>
+<title>Agent Leak Check</title>
 <meta name="description" content="Shows how an AI agent could be tricked into leaking private data, and the smallest change that stops it.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Cpath d='M4 16h15M14 8l9 8-9 8' stroke='%23111' stroke-width='5' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d3d7d4'/%3E%3Cpath d='M0 12h32v8H0z' fill='%23f4b400'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%231b2321'/%3E%3Cpath d='M16 9v14' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;600&display=swap">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <p class="name">Agent leak check</p>
-    <h1 id="headline"></h1>
+  <p class="name">Agent Leak Check</p>
+  <h1 id="headline"></h1>
+  <div class="hook">
+    <p>The agent is connected to</p>
     <div class="pick" id="servers" role="group" aria-label="What the agent is connected to"></div>
   </div>
 </header>
-<section class="map">
-  <div class="wrap">
-    <p class="lead">A trick hidden in outside text can make an agent read something private and send it away. That takes one tool from each column.</p>
-    <div class="legs" id="legs"></div>
-  </div>
+<section class="plant" aria-label="How a leak could flow">
+  <p class="lead">A trick hidden in outside text can make an agent read something private and send it away. That takes one tool from each group. Close a valve and a person has to approve that tool each time.</p>
+  <div class="legs" id="legs"></div>
 </section>
-<main class="wrap">
-  <section>
-    <h2>The smallest fix</h2>
-    <p>Clear any one column and every path closes. Clearing a column means a person approves those tools each time, or the agent does not get them.</p>
-    <div id="fixes"></div>
-  </section>
+<main>
   <section>
     <h2>What a leak could look like</h2>
     <ol id="examples"></ol>

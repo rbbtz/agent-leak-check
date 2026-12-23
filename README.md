@@ -4,7 +4,7 @@
 
 **[Open the live demo](https://rbbtz.github.io/agent-leak-check/)**
 
-![Three columns of tools: 29 that bring in outside text, 55 that read private data and 31 that can send data out](docs/screenshot.png)
+![Three color-coded pipes with a valve for each tool, joining one main pipe that leaks 49,445 ways](docs/screenshot.png)
 
 ---
 
@@ -51,6 +51,10 @@ The tools on the page carry labels I set by hand from their public descriptions.
 - It added 23 labels I had not set. That is the safer kind of mistake here.
 
 I wrote both the labels and the rules, so expect it to do worse on unfamiliar tools. Every label can be changed on the page.
+
+## Why it looks this way
+
+The page is a plant room. Each tool is a branch pipe with a valve, and the colors and arrows follow real pipe markers. A valve handle lies along the pipe when open and across it when closed. The main pipe goes dry from the point where every valve before it is shut, so you can see which change stops the leak.
 
 ## Limits
 
