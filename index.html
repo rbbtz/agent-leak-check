@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent leak check</title>
+<meta name="description" content="Shows how an AI agent could be tricked into leaking private data, and the smallest change that stops it.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd21f'/%3E%3Cpath d='M4 16h15M14 8l9 8-9 8' stroke='%23111' stroke-width='5' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="name">Agent leak check</p>
+    <h1 id="headline"></h1>
+    <div class="pick" id="servers" role="group" aria-label="What the agent is connected to"></div>
+  </div>
+</header>
+<section class="map">
+  <div class="wrap">
+    <p class="lead">A trick hidden in outside text can make an agent read something private and send it away. That takes one tool from each column.</p>
+    <div class="legs" id="legs"></div>
+  </div>
+</section>
+<main class="wrap">
+  <section>
+    <h2>The smallest fix</h2>
+    <p>Clear any one column and every path closes. Clearing a column means a person approves those tools each time, or the agent does not get them.</p>
+    <div id="fixes"></div>
+  </section>
+  <section>
+    <h2>What a leak could look like</h2>
+    <ol id="examples"></ol>
+  </section>
+  <section>
+    <h2>Check your own agent</h2>
+    <p>Paste the reply to an MCP <code>tools/list</code> call, or one tool per line as <code>name: description</code>. Nothing leaves your browser. The labels are a first guess, so correct any that are wrong.</p>
+    <textarea id="paste" rows="7" spellcheck="false" aria-label="Your tools"></textarea>
+    <p class="acts"><button type="button" id="check">Check these tools</button> <button type="button" id="sample" class="plain">Use an example</button></p>
+    <p id="said" role="status"></p>
+    <div id="labels"></div>
+  </section>
+  <section>
+    <h2>Has an approved tool changed?</h2>
+    <p>A connector can rewrite a tool's description after you approve it. The agent reads that text as instructions. Paste the list you approved, then paste today's list in the box above.</p>
+    <textarea id="before" rows="5" spellcheck="false" aria-label="The list you approved"></textarea>
+    <p class="acts"><button type="button" id="compare">Compare the two lists</button></p>
+    <div id="changes" role="status"></div>
+  </section>
+  <footer>
+    <p>The tool names and descriptions are real. They come from the public READMEs of the <a href="https://github.com/github/github-mcp-server">GitHub</a>, <a href="https://github.com/modelcontextprotocol/servers">Filesystem and Fetch</a>, <a href="https://github.com/korotovsky/slack-mcp-server">Slack</a> and <a href="https://github.com/microsoft/playwright-mcp">Playwright</a> connectors. The labels are mine. This says what the tools could do together, not that any of them is unsafe.</p>
+    <p>An independent portfolio project by <a href="https://github.com/rbbtz">Rob Betz</a>.</p>
+  </footer>
+</main>
+<script src="data/tools.js"></script>
+<script src="src/leaks.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
