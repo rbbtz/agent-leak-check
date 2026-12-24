@@ -33,10 +33,10 @@
     <p id="rulesay"></p>
     <div class="acts" id="formats" role="group" aria-label="Where the agent runs"></div>
     <div class="names" id="names"></div>
-    <pre id="rules" tabindex="0"></pre>
+    <pre id="rules" tabindex="0" role="region" aria-label="Approval rules"></pre>
     <div class="acts"><button type="button" id="copyrules">Copy the settings</button><button type="button" class="plain" id="saverecord">Save the approval record</button><span id="copied" role="status"></span></div>
     <p>The record holds a fingerprint of every tool a person has approved. Run the command below before each release. It stops when a connector adds a tool, rewrites a description or opens a new way out.</p>
-    <pre>node bin/agent-leak-check.js tools.json --against approved.json</pre>
+    <pre tabindex="0" role="region" aria-label="Command to compare with approved tools">node bin/agent-leak-check.js tools.json --against approved.json</pre>
   </section>
   <section>
     <h2>Check your own agent</h2>
