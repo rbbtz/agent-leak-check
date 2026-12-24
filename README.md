@@ -35,7 +35,21 @@ It takes three steps. The agent reads text a stranger wrote. That text tells it 
 | Shows example paths | A named path persuades people faster than a score |
 | Checks a pasted list of tools | Works for any connector that uses MCP |
 | Compares today's list with the approved one | Catches a tool that changed after approval |
+| Writes the settings | A finding is useful once it is in place |
+| Records what was approved | The next release can be checked against it |
 | Flags descriptions that give the model orders | A tool description should describe the tool |
+
+## From finding to setting
+
+Close the valves you want and the page writes the rules. It covers Claude Code permissions and the OpenAI Responses API, plus a plain list for anything else.
+
+Save the approval record, then run this before each release:
+
+```
+node bin/agent-leak-check.js tools.json --against approved.json
+```
+
+It fails when a connector adds a tool, rewrites a description or opens a new way out.
 
 ## Why the fix is the smallest
 
@@ -61,6 +75,7 @@ The page is a plant room. Each tool is a branch pipe with a valve, and the color
 - It judges what tools could do, not what an agent will do. Some connectors have their own protections.
 - It treats all private data and all outside text alike.
 - A path count is a way to compare setups. It is not a probability.
+- Asking a person first helps only if the person reads the request.
 - It covers leaks. An agent can also cause harm by deleting things.
 
 ## How I would measure it

@@ -29,6 +29,16 @@
     <ol id="examples"></ol>
   </section>
   <section>
+    <h2>Turn it into settings</h2>
+    <p id="rulesay"></p>
+    <div class="acts" id="formats" role="group" aria-label="Where the agent runs"></div>
+    <div class="names" id="names"></div>
+    <pre id="rules" tabindex="0"></pre>
+    <div class="acts"><button type="button" id="copyrules">Copy the settings</button><button type="button" class="plain" id="saverecord">Save the approval record</button><span id="copied" role="status"></span></div>
+    <p>The record holds a fingerprint of every tool a person has approved. Run the command below before each release. It stops when a connector adds a tool, rewrites a description or opens a new way out.</p>
+    <pre>node bin/agent-leak-check.js tools.json --against approved.json</pre>
+  </section>
+  <section>
     <h2>Check your own agent</h2>
     <p>Paste the reply to an MCP <code>tools/list</code> call, or one tool per line as <code>name: description</code>. Nothing leaves your browser. The labels are a first guess, so correct any that are wrong.</p>
     <textarea id="paste" rows="7" spellcheck="false" aria-label="Your tools"></textarea>
@@ -50,6 +60,7 @@
 </main>
 <script src="data/tools.js"></script>
 <script src="src/leaks.js"></script>
+<script src="src/rules.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>
