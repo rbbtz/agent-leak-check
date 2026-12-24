@@ -62,6 +62,7 @@ code { font: 600 .9em ui-monospace, Menlo, Consolas, monospace; }
 .lab [data-l=u][aria-pressed=true] { background: var(--u); } .lab [data-l=r][aria-pressed=true] { background: var(--r); color: #fff; } .lab [data-l=x][aria-pressed=true] { background: var(--x); color: #fff; }
 #labels:not(:empty) { margin-top: 14px; } #said { font-weight: 600; }
 .chg { border-top: 1px solid var(--rule); padding: 12px 0; margin-top: 12px; } .chg p { overflow-wrap: anywhere; } .chg em { font-style: normal; font-weight: 600; color: #a82c0d; display: block; }
+main pre { background: #fff; border: 2px solid var(--ink); border-radius: 4px; padding: 13px 15px; margin: 10px 0; max-height: 330px; overflow: auto; font: 400 14.5px/1.5 ui-monospace, Menlo, Consolas, monospace; } .names { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; } .names label { font-size: 15px; } .names input { display: block; width: 100%; min-height: 44px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; padding: 0 10px; } #copied { align-self: center; font-weight: 600; }
 footer { border-top: 1px solid var(--soft); margin-top: 52px; padding: 16px 0 46px; font-size: 14.5px; color: var(--soft); } footer p { max-width: 95ch; margin-bottom: 8px; }
 
 /* on a phone the main pipe runs down the left edge */

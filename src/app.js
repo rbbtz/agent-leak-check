@@ -40,7 +40,17 @@
     }).join('') + `<div class="spill${paths ? ' wet' : ''}"><div class="main"><i></i></div><p><b>${num(paths)}</b>${paths === 1 ? 'way' : 'ways'} out</p></div>`;
     const ex = examples(list, gated);
     $('examples').innerHTML = ex.map((path) => `<li>${path.map((t, i) => `<div class="${'urx'[i]}"><small>${VERBS['urx'[i]]}</small><b>${esc(t.name)}</b><small>${esc(t.server || 'Your tools')}</small></div>`).join('')}</li>`).join('') || '<li><div><b>None.</b></div></li>';
-    labels();
+    labels(); settings();
+  }
+
+  // What the diagram shows, written the way an agent reads it.
+  let format = 'claude'; const called = {};
+  function settings() {
+    const list = tools(), shut = list.filter((t) => gated.has(t.id)), servers = [...new Set(shut.map((t) => t.server))], left = find(list, gated).paths;
+    $('rulesay').textContent = !shut.length ? 'Close a valve above and the settings appear here.' : `${plural(shut.length, 'tool')} will wait for a person. ${left ? `${plural(left, 'way')} out ${left === 1 ? 'is' : 'are'} still open.` : 'That closes every way out.'}`;
+    $('formats').innerHTML = Object.entries(Rules.FORMATS).map(([k, f]) => `<button type="button" class="${k === format ? '' : 'plain'}" data-m="${k}" aria-pressed="${k === format}">${f.name}</button>`).join('');
+    $('names').innerHTML = format === 'plain' ? '' : servers.map((s) => `<label>${esc(s)} is called<input data-n="${esc(s)}" value="${esc(called[s] || Rules.slug(s))}" spellcheck="false" autocapitalize="off"></label>`).join('');
+    $('rules').textContent = shut.length ? Rules.write(format, list, gated, called) : ''; $('rules').hidden = $('copyrules').hidden = !shut.length;
   }
 
   function labels() {
@@ -70,6 +80,10 @@
     t.can = t.can.includes(l) ? t.can.replace(l, '') : t.can + l; draw();
     [...document.querySelectorAll('[data-l]')].find((b) => b.dataset.id === id && b.dataset.l === l)?.focus({ preventScroll: true });
   };
+  $('formats').onclick = (e) => { const m = e.target.dataset.m; if (!m) return; format = m; settings(); document.querySelector(`[data-m="${m}"]`).focus({ preventScroll: true }); };
+  $('names').oninput = (e) => { called[e.target.dataset.n] = e.target.value.trim(); $('rules').textContent = Rules.write(format, tools(), gated, called); };
+  $('copyrules').onclick = async () => { try { await navigator.clipboard.writeText($('rules').textContent); $('copied').textContent = 'Copied.'; } catch { getSelection().selectAllChildren($('rules')); $('copied').textContent = 'Selected. Press copy.'; } };
+  $('saverecord').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([`${JSON.stringify(Rules.approve(tools(), gated), null, 2)}\n`], { type: 'application/json' })); a.download = 'approved.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); $('copied').textContent = `${plural(tools().length, 'tool')} recorded.`; };
   function check() {
     const list = parse($('paste').value);
     if (!list.length) { $('said').textContent = 'No tools found. Each one needs a name and a description.'; return false; }
