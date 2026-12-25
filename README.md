@@ -70,6 +70,8 @@ I wrote both the labels and the rules, so expect it to do worse on unfamiliar to
 
 The page is a plant room. Each tool is a branch pipe with a valve, and the colors and arrows follow real pipe markers. A valve handle lies along the pipe when open and across it when closed. The main pipe goes dry from the point where every valve before it is shut, so you can see which change stops the leak.
 
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
+
 ## Limits
 
 - It judges what tools could do, not what an agent will do. Some connectors have their own protections.
